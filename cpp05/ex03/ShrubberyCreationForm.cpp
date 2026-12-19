@@ -34,11 +34,8 @@ void ShrubberyCreationForm::execute(const Bureaucrat& executor) const
 
 	std::ofstream ofs((target + "_shrubbery").c_str());
 	if (!ofs)
-	{
-		std::cerr << "ShrubberyCreationForm: cannot open file\n";
-		return;
-	}
-	
+		throw ShrubberyCreationForm::FileOpenException();
+
 	ofs << "       ###\n";
 	ofs << "      #####\n";
 	ofs << "     #######\n";
@@ -47,4 +44,9 @@ void ShrubberyCreationForm::execute(const Bureaucrat& executor) const
 	ofs << "       ###\n";
 	ofs << "       ###\n";
 	ofs.close();
+}
+
+const char* ShrubberyCreationForm::FileOpenException::what(void) const throw()
+{
+	return "ShrubberyCreationForm: cannot open file";
 }

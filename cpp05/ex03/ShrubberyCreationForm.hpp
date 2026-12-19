@@ -18,6 +18,12 @@ public:
 	const std::string& getTarget(void) const;
 
 	virtual void execute(const Bureaucrat& executor) const;
+
+	class FileOpenException : public std::exception
+	{
+	public:
+		virtual const char* what(void) const throw();
+	};
 };
 
 #endif

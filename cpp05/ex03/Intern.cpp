@@ -20,17 +20,17 @@ Intern& Intern::operator=(const Intern& other)
 Intern::~Intern(void)
 {}
 
-AForm* Intern::makeShrubberyCreationForm(const std::string& target)
+AForm* Intern::makeShrubberyCreationForm(const std::string& target) const
 {
 	return new ShrubberyCreationForm(target);
 }
 
-AForm* Intern::makeRobotomyRequestForm(const std::string& target)
+AForm* Intern::makeRobotomyRequestForm(const std::string& target) const
 {
 	return new RobotomyRequestForm(target);
 }
 
-AForm* Intern::makePresidentialPardonForm(const std::string& target)
+AForm* Intern::makePresidentialPardonForm(const std::string& target) const
 {
 	return new PresidentialPardonForm(target);
 }
@@ -42,7 +42,7 @@ AForm* Intern::makeForm(const std::string& formName, const std::string& target) 
 		"robotomy request",
 		"presidential pardon"
 	};
-	AForm* (*makers[3])(const std::string&) = {
+	AForm* (Intern::*makers[3])(const std::string&) const = {
 		&Intern::makeShrubberyCreationForm,
 		&Intern::makeRobotomyRequestForm,
 		&Intern::makePresidentialPardonForm
@@ -53,7 +53,7 @@ AForm* Intern::makeForm(const std::string& formName, const std::string& target) 
 		if (formName == names[i])
 		{
 			std::cout << "Intern creates " << names[i] << "\n";
-			return makers[i](target);
+			return (this->*makers[i])(target);
 		}
 	}
 	std::cerr << "Intern: unknown form name: " << formName << "\n";

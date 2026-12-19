@@ -9,9 +9,9 @@
 class Intern
 {
 private:
-	static AForm* makeShrubberyCreationForm(const std::string& target);
-	static AForm* makeRobotomyRequestForm(const std::string& target);
-	static AForm* makePresidentialPardonForm(const std::string& target);
+	AForm* makeShrubberyCreationForm(const std::string& target) const;
+	AForm* makeRobotomyRequestForm(const std::string& target) const;
+	AForm* makePresidentialPardonForm(const std::string& target) const;
 
 public:
 	Intern(void);
