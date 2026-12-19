@@ -2,6 +2,7 @@
 #include <cctype>
 #include <cstdlib>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <stdexcept>
 
@@ -147,5 +148,5 @@ void BitcoinExchange::processLine(const std::string &line) const
 		}
 		--it;
 	}
-	std::cout << date << " => " << valueStr << " = " << value * it->second << std::endl;
+	std::cout << date << " => " << valueStr << " = " << std::setprecision(10) << value * it->second << std::endl;
 }

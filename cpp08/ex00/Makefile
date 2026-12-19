@@ -2,7 +2,7 @@ NAME = easyfind
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -pedantic
 
-SRCS = main.cpp
+SRCS = main.cpp easyfind.cpp
 OBJS = $(SRCS:.cpp=.o)
 
 all: $(NAME)

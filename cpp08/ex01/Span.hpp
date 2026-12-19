@@ -36,13 +36,13 @@ public:
 	class FullException : public std::runtime_error
 	{
 	public:
-		FullException() : std::runtime_error("Span is full") {}
+		FullException();
 	};
 
 	class NoSpanException : public std::runtime_error
 	{
 	public:
-		NoSpanException() : std::runtime_error("not enough numbers to find a span") {}
+		NoSpanException();
 	};
 };
 

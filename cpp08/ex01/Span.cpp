@@ -54,3 +54,7 @@ unsigned int Span::size() const
 {
 	return _numbers.size();
 }
+
+Span::FullException::FullException() : std::runtime_error("Span is full") {}
+
+Span::NoSpanException::NoSpanException() : std::runtime_error("not enough numbers to find a span") {}

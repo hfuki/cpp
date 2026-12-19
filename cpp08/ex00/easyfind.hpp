@@ -7,10 +7,7 @@
 class NotFoundException : public std::exception
 {
 public :
-	virtual const char* what(void) const throw()
-	{
-		return "easyfind: value not found";
-	}
+	virtual const char* what(void) const throw();
 };
 
 template <typename T>

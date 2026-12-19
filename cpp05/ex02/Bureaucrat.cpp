@@ -87,6 +87,6 @@ void	Bureaucrat::executeForm(const AForm& form)
 	}
 	catch (std::exception& e)
 	{
-		std::cout << name << " couldn't execute " << form.getName() << " bacause " << e.what() << "\n";
+		std::cout << name << " couldn't execute " << form.getName() << " because " << e.what() << "\n";
 	}
 }

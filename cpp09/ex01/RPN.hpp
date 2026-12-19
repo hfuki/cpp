@@ -1,6 +1,7 @@
 #ifndef RPN_HPP
 #define RPN_HPP
 
+#include <list>
 #include <stack>
 #include <string>
 
@@ -15,7 +16,7 @@ public:
 	long evaluate(const std::string &expr);
 
 private:
-	std::stack<long> _stack;
+	std::stack<long, std::list<long> > _stack;
 
 	static bool isOperator(char c);
 	static long applyOperator(long a, long b, char op);
