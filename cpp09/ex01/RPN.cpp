@@ -1,5 +1,6 @@
 #include "RPN.hpp"
 #include <cctype>
+#include <climits>
 #include <sstream>
 #include <stdexcept>
 
@@ -21,15 +22,37 @@ bool RPN::isOperator(char c)
 	return c == '+' || c == '-' || c == '*' || c == '/';
 }
 
+// Every check is done before the calculation,
+// because signed overflow itself is undefined behavior
 long RPN::applyOperator(long a, long b, char op)
 {
 	if (op == '+')
+	{
+		if ((b > 0 && a > LONG_MAX - b) || (b < 0 && a < LONG_MIN - b))
+			throw std::runtime_error("Error");
 		return a + b;
+	}
 	if (op == '-')
+	{
+		if ((b < 0 && a > LONG_MAX + b) || (b > 0 && a < LONG_MIN + b))
+			throw std::runtime_error("Error");
 		return a - b;
+	}
 	if (op == '*')
+	{
+		if (a > 0 && b > 0 && a > LONG_MAX / b)
+			throw std::runtime_error("Error");
+		if (a > 0 && b < 0 && b < LONG_MIN / a)
+			throw std::runtime_error("Error");
+		if (a < 0 && b > 0 && a < LONG_MIN / b)
+			throw std::runtime_error("Error");
+		if (a < 0 && b < 0 && a < LONG_MAX / b)
+			throw std::runtime_error("Error");
 		return a * b;
+	}
 	if (b == 0)
+		throw std::runtime_error("Error");
+	if (a == LONG_MIN && b == -1)
 		throw std::runtime_error("Error");
 	return a / b;
 }
